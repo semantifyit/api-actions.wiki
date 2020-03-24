@@ -52,7 +52,7 @@ Sample input action: (JSON-LD)
 
 Wanted JSON/XML request
 
-```json
+```js
 {
   "id": 1234,
   "name": "John Doe",
