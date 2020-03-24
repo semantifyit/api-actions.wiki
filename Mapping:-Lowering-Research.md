@@ -11,7 +11,7 @@
 * XSPARQL (XML & string)
 
 My favourites:
-* Javascript fom JSON + JSX for XML
+* Javascript for JSON + JSX for XML
 * Xquery JSON + XML
 
 All languages but XSPARQL aren't really RDF compliant (see [rdf-compliance](#rdf-compliance)). Possible solutions at [Possible solutions](#possible-solutions).
