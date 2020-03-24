@@ -68,7 +68,7 @@ Wanted JSON/XML request
     }
   ],
   "Person": true,  // key=object.@type, value= object.@type == Person
-  "cond": "yes" // if object.condition === true
+  "cond": "yes" // optional, only if object.condition === true
 }
 ```
 
