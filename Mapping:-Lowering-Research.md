@@ -2,13 +2,13 @@
 
 **TL;DR:** Mapping languages:
 * Javascript (JSON & XML & string)
-* Simple mapping (JSON & XML not good enough)
+* Simple mapping (JSON & XML, not good enough)
 * Handbars (XML)
 * VueJS (XML)
 * JSX (XML)
 * XQuery (JSON & XML & string)
 * XSLT (JSON & XML)
-* XSPARQL (XML)
+* XSPARQL (XML & string)
 
 My favourites:
 * Javascript fom JSON + JSX for XML
