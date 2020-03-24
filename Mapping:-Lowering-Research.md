@@ -1,5 +1,23 @@
 # Lowering RDF
 
+**TL;DR:** Mapping languages:
+* Javascript (JSON & XML & string)
+* Simple mapping (JSON & XML not good enough)
+* JSX (XML)
+* Handbars (XML)
+* XQuery (JSON & XML & string)
+* XSLT (JSON & XML)
+* XSPARQL (XML)
+
+My favourites:
+* Javascript fom JSON + JSX for XML
+* Xquery JSON + XML
+
+All languages but XSPARQL aren't really RDF compliant (see [rdf-compliance](#rdf-compliance)). Possible solutions at [Possible solutions](#possible-solutions).
+
+***
+
+
 Sample input action: (JSON-LD)
 
 ```json
@@ -583,10 +601,12 @@ return
 
 \- oldish project (last real commit 3y ago)
 
+## Other
+Also took a look at Sparql Templates (STTL) (http://ns.inria.fr/sparql-template/), would be RDF compliant and technically turing complete, but too verbose/complicated.
 
-## RDF Compliance
+# RDF Compliance
 
-So far all mappings could only work with the given JSON-LD structure. With the semantically same data in a different structure would not work.
+So far all mappings could only work with the fixed JSON-LD structure. The same mapping with the semantically same data in a different structure would not work.
 
 E.g. the following JSON-LD
 ```json
@@ -607,13 +627,12 @@ is equivalent to
 Yet the mapping would need to query the data differently.
 
 
-Possible solutions:
+### Possible solutions:
 
+**1\.** Use SPARQL to query the data in a first step (something like to SAWSDL https://www.w3.org/TR/sawsdl/#lifting) and query the SPARQL results instead. Downsides: mapping more verbose (now with sparql queries), not sure how well this works with arrays/lists containing nodes, as sparql results are "flat" (e.g csv lines). Using sparql just to get properties seems a bit overkill. Similar to XSparql.
 
-
-**1\.** Use SPARQL to query the data in a first step (something like to SAWSDL https://www.w3.org/TR/sawsdl/#lifting) and query the SPARQL results instead. Downsides: mapping more verbose (now with sparql queries), not sure how well this works with arrays/lists containing nodes, as sparql results are "flat" (e.g csv lines). Using sparql just to get properties seems a bit overkill. Similar to XSparql
-
-**2\.** Transform JSON-LD input to expanded or flattened document form ("https://json-ld.org/spec/latest/json-ld/#expanded-document-form") (maybe still with context for easier queries) and create mapping for the new json structure. Also maybe replace insert nodes where they are used (e.g replace the `"address": {"@id": "_:b1"}` references with the actual addresses) (Replacing doesn't work with circular dependencies though).
+**2\.** Transform RDF (JSON-LD) input to some fixed form. E.g. transform to expanded or flattened document form ("https://json-ld.org/spec/latest/json-ld/#expanded-document-form") (maybe still with context for easier queries) and create mapping for the new json structure. Also maybe replace insert nodes where they are used (e.g replace the `"address": {"@id": "_:b1"}` references with the actual addresses) (Replacing doesn't work with circular dependencies though).
+Or convert to RDF/XML for easier Xpath/Xquery/XSLT querying. (although RDF XML can also be represented in different ways with the same semantic meaning)
 Downside is querying the data will be more verbose/complicated.
 
 with JS Mapping: instead of
@@ -649,14 +668,14 @@ e.g.
 
 `function getPath(rdfPropertyPath: string): string | string[]`
 
-Would only work with Javascript mappings (and javascript xquery implementation - fontoxpath), unless this function can also be written in XSL language/syntax.
+Would only work with Javascript mappings (and javascript xquery implementation - fontoxpath).
 
-Function could maybe support SPARQL propertypaths (https://www.w3.org/TR/sparql11-query/#propertypaths) (implementing that would be an interesting challenge)
+Function could maybe support SPARQL propertypaths (https://www.w3.org/TR/sparql11-query/#propertypaths) or even full SPARQL with https://github.com/linkeddata/rdflib.js .
 
 with JS Mapping: 
 ```js
 {
-    name: getPath('/object/name')
+    name: getPath('/object/name') // with sparql PP ('schema:object/schema:name') / (':object/:name')
 }
 ```
 
