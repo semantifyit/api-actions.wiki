@@ -1,7 +1,7 @@
 # Lowering RDF
 
 **TL;DR:** Mapping languages:
-* Javascript (JSON & XML & string)
+* Javascript (JSON & string (& XML))
 * Simple mapping (JSON & XML, not good enough)
 * Handbars (XML)
 * VueJS (XML)
