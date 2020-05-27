@@ -33,13 +33,13 @@ input action:
 
 wanted output:
 
-### 1, simple string
+### 1: simple string
 
 ```
 hello John
 ```
 
-### 2, json
+### 2: json
 
 ```json
 {
@@ -57,7 +57,7 @@ hello John
 }
 ```
 
-### 3, xml
+### 3: xml
 
 ```xml
 <root>
