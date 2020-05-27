@@ -152,12 +152,10 @@ map {
 ```javascript
 ({
     "name": spp(":agent/:name"),
-    "val": sppList(":object").map(id => (
-        {
-            "name": spp(id, ":name"),
-            "desc": spp(id, ":description")
-        }
-    ))
+    "val": sppList(":object").map(id => ({
+        "name": spp(id, ":name"),
+        "desc": spp(id, ":description")
+    }))
 })
 ```
 
